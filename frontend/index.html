@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3 Tier App</title>
+</head>
+<body>
+    <h1>Frontend - Submit Name</h1>
+
+    <input type="text" id="nameInput" placeholder="Enter name">
+    <button onclick="addName()">Submit</button>
+
+    <h2>Names from Backend</h2>
+    <button onclick="listNames()">Get Data</button>
+
+    <pre id="result"></pre>
+
+    <script>
+        const API_URL = "http://3.110.61.131:30082";  // IMPORTANT!!
+
+        async function addName() {
+            const name = document.getElementById("nameInput").value;
+
+            const res = await fetch(API_URL + "/add", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({name: name})
+            });
+
+            const data = await res.json();
+            document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+        }
+
+        async function listNames() {
+            const res = await fetch(API_URL + "/list");
+            const data = await res.json();
+            document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
+
